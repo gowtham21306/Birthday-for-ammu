@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Happy Birthday, My Love ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;box-sizing:border-box;scroll-behavior:smooth;}
+
+body{
+  position:relative;
+  font-family:"Poppins",sans-serif;
+  background:#FFD1DC;
+  color:#5c3b47;
+  overflow-x:hidden;
+}
+
+/* 🌫 Cinematic background for Hero section only */
+.memory-bg{
+  position:fixed;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  opacity:0;
+  transition:opacity 1.2s ease;
+}
+
+.memory-bg img{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  background:#000;
+  filter:blur(4px) brightness(.8);
+  opacity:.45;
+  transform:scale(1);
+  transition:transform 1.8s ease;
+}
+
+/* 🌸 HERO SECTION */
+.section-hero,
+.section-memories,
+.confetti{
+  position:relative;
+  z-index:1;
+}
+
+.section-hero{
+  min-height:90vh;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  text-align:center;padding:40px 22px;
+}
+
+h1{font-family:"Playfair Display",serif;font-size:40px;margin-bottom:6px;}
+.subtitle{font-size:15px;opacity:.85;margin-bottom:22px;}
+
+.love-note{
+  max-width:520px;
+  margin:22px auto 26px;
+  font-size:15px;
+  line-height:1.7;
+  opacity:.9;
+}
+.love-note p{text-align:center;}
+
+/* 🎉 Falling Hearts */
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:0;}
+.confetti span{
+  position:absolute;font-size:14px;opacity:.75;
+  animation:fall 9s linear infinite;
+}
+@keyframes fall{
+  0%{transform:translateY(-10vh) rotate(0deg);}
+  100%{transform:translateY(110vh) rotate(360deg);}
+}
+
+.btn{
+  background:#ff4f9a;color:#fff;border-radius:28px;
+  padding:12px 26px;font-weight:600;text-decoration:none;
+  box-shadow:0 10px 24px rgba(0,0,0,.12);transition:.25s;
+}
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(0,0,0,.16);}
+
+/* 🎁 GIFT BOXES */
+.gift-box{position:relative;width:180px;height:160px;cursor:pointer;perspective:900px;}
+.box{
+  position:absolute;bottom:0;width:100%;height:70%;
+  background:#ffd6e8;border-radius:14px;
+  box-shadow:0 12px 30px rgba(0,0,0,.1);
+}
+.lid{
+  position:absolute;top:0;width:100%;height:45%;
+  background:#ffc2dd;border-radius:14px;
+  transform-origin:bottom center;
+  transition:.5s ease;
+}
+
+.popup-photo{
+  position:absolute;
+  bottom:0;
+  left:50%;
+  transform:translateX(-50%) translateY(70px);
+  width:90%;
+  border-radius:16px;
+  box-shadow:0 12px 32px rgba(0,0,0,.18);
+  opacity:0;
+  z-index:3;
+  transition:.6s cubic-bezier(.25,1.4,.35,1);
+}
+
+.gift-box:hover .lid{transform:rotateX(-35deg) translateY(-6px);}
+.gift-box:hover .popup-photo{transform:translateX(-50%) translateY(-8px);opacity:1;}
+
+/* 📸 MEMORIES GRID */
+.section-memories{
+  padding:60px 20px;max-width:1000px;margin:auto;
+  position: relative;
+  z-index: 10;
+  background: #FFD1DC; /* Covers the background reveal when scrolling */
+}
+.section-title{font-family:"Playfair Display",serif;font-size:28px;text-align:center;margin-bottom:10px;}
+.section-note{text-align:center;opacity:.8;margin-bottom:26px;}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(4, 1fr);
+  gap:24px;
+}
+@media (max-width:768px){ .grid{ grid-template-columns:repeat(2, 1fr); } }
+
+.card{
+  background:#ffffff;border-radius:16px;padding:10px;
+  box-shadow:0 12px 26px rgba(0,0,0,.1);
+  display:flex;flex-direction:column;align-items:center;
+  transition:.25s;
+}
+.card img, .card video{
+  width:100%;
+  aspect-ratio:1028 / 1440;
+  object-fit:cover;
+  border-radius:14px;
+}
+.thumb-cap{text-align:center;font-size:13px;margin-top:8px;opacity:.85;}
+
+/* 🎁 SMALL GIFT STYLE FOR MEMORIES */
+.gift-memory{background:#a8dee1; box-shadow:0 18px 40px rgb(114, 218, 247);}
+.gift-box.small{width:100%; height:auto; aspect-ratio:1028/1440;}
+.gift-box.small .box{background:oklch(86.483% 0.11241 208.952);}
+.gift-box.small .lid{background:#60d2f8;}
+
+/* 🎵 Tap to Hear button */
+.tap-music-btn{
+  margin-top:18px; padding:12px 26px; border:none; border-radius:30px;
+  background:#e684d9; color:#fff; font-size:15px; font-weight:600;
+  cursor:pointer; box-shadow:0 10px 24px rgba(0,0,0,.18); transition:.3s ease;
+}
+
+/* 🎥 VIDEOS */
+.video-card{
+    background:#ffffff; border-radius:16px; padding:12px;
+    box-shadow:0 12px 26px rgba(0,0,0,0.1);
+}
+.video-card video{ width:100%; height:auto; border-radius:12px; background:#000; aspect-ratio: unset;}
+
+
+</style>
+</head>
+
+<body>
+<div class="confetti" id="confetti"></div>
+<audio id="bgMusic" loop>
+  <source src="./music.mp3" type="audio/mpeg">
+</audio>
+
+<div class="memory-bg" id="bgLayer">
+  <img id="memoryBgImg" src="default-bg.png">
+</div>
+
+<section class="section-hero">
+  <h1>Wish You Happy Birthday ammuuu🙈😘😘😘🫂💕<br><br>
+   </h1>
+  <div class="subtitle">Enoda Aasalam Nama Uuiroda Eruka Vara Ennaku Nee Unnaku Naa nuu Vaalanum 🥹🥹</div>
+
+  <div class="gift-scene">
+    <div class="gift-box" id="heroGift">
+      <div class="lid"></div>
+      <img src="my-photo.jpeg" class="popup-photo" data-bg="my-photo.jpeg">
+      <div class="box"></div>
+    </div>
+  </div>
+
+  <div class="love-note">
+    <p>Eetha nee yeppdi veanuna eduthuko nee en life kulla vanthathuku aprm than ennaku oru hope yea vanthuchi 😫<br><br><br>
+      Nee ennaku Support mattum kudu athu poothum ennaku Na nama dreams la true aaki kaamikuran 🤧✨<br><br><br>
+    Unnakum en meala romba paasam erukunu therium nadakura perachanaikaaga atha saagadichiraatha muu🥹</p>
+    <button class="tap-music-btn" onclick="playMusic()">🎵 Tap to Hear</button>
+  </div>
+
+  <a href="#memories" class="btn">Go to Our Sweet Memories 💖</a>
+</section><br><br><br>
+
+<section id="memories" class="section-memories">
+  <div class="section-title">📸 Our Sweet Memories<br><br></div>
+  <div class="section-note">Moments that made our story special<br></div>
+
+  <div class="grid">
+    <div class="card gift-memory">
+      <div class="gift-box small">
+        <div class="lid"></div>
+        <img src="pho1.jpg" class="popup-photo">
+        <div class="box"></div>
+      </div>
+      <div class="thumb-cap">The very first chapter of us🥹</div>
+    </div>
+    <div class="card gift-memory">
+      <div class="gift-box small">
+        <div class="lid"></div>
+        <img src="pho2.jpg" class="popup-photo">
+        <div class="box"></div>
+      </div>
+      <div class="thumb-cap">The moments that make life sweet😽</div>
+    </div>
+    <div class="card gift-memory">
+      <div class="gift-box small">
+        <div class="lid"></div>
+        <img src="pho3.jpeg" class="popup-photo">
+        <div class="box"></div>
+      </div>
+      <div class="thumb-cap">Every laugh with you is a treasure🥰</div>
+    </div>
+    <div class="card gift-memory">
+      <div class="gift-box small">
+        <div class="lid"></div>
+        <img src="pho4.jpg" class="popup-photo">
+        <div class="box"></div>
+      </div>
+      <div class="thumb-cap">My little cute princess ever 😍</div>
+    </div>
+    <div class="card gift-memory">
+      <div class="gift-box small">
+        <div class="lid"></div>
+        <img src="pho5.jpg" class="popup-photo">
+        <div class="box"></div>
+      </div>
+      <div class="thumb-cap">My strong baby with confused mind 😁🤧</div>
+    </div>
+    <div class="card gift-memory">
+      <div class="gift-box small">
+        <div class="lid"></div>
+        <img src="pho6.jpg" class="popup-photo">
+        <div class="box"></div>
+      </div>
+      <div class="thumb-cap">Cute pic with my pondati in temple😅</div>
+    </div>
+    <div class="card gift-memory">
+      <div class="gift-box small">
+        <div class="lid"></div>
+        <img src="pho7.jpg" class="popup-photo">
+        <div class="box"></div>
+      </div>
+      <div class="thumb-cap">Shyness is the cutest thing in my pondati 🙈</div>
+    </div>
+    <div class="card gift-memory">
+      <div class="gift-box small">
+        <div class="lid"></div>
+        <img src="pho8.jpg" class="popup-photo">
+        <div class="box"></div>
+      </div>
+      <div class="thumb-cap">Always bee like this muuu😫😫</div>
+    </div>
+    <div class="card gift-memory">
+      <div class="gift-box small">
+        <div class="lid"></div>
+        <img src="pho9.jpg" class="popup-photo">
+        <div class="box"></div>
+      </div>
+      <div class="thumb-cap">Neeyea sonnalum unna vitupoogamaatan ammu🥹🤗🫂 </div>
+    </div>
+    <div class="card gift-memory">
+      <div class="gift-box small">
+        <div class="lid"></div>
+        <img src="pho10.jpg" class="popup-photo">
+        <div class="box"></div>
+      </div>
+      <div class="thumb-cap">I want this 😫😫😫😫</div>
+    </div>
+    <div class="card gift-memory">
+      <div class="gift-box small">
+        <div class="lid"></div>
+        <img src="pho11.jpg" class="popup-photo">
+        <div class="box"></div>
+      </div>
+      <div class="thumb-cap">En mini version yeppdi azhaga erukaaa!🙈😁</div>
+    </div>
+    <div class="card gift-memory">
+      <div class="gift-box small">
+        <div class="lid"></div>
+        <img src="pho12.png" class="popup-photo">
+        <div class="box"></div>
+      </div>
+      <div class="thumb-cap">I love you di ammuuuuuuu😍🙈😘😘😘</div>
+    </div>
+    </div>
+</section>
+
+<section id="videos" class="section-memories" style="padding-top: 20px;">
+    <div class="section-title">🎥 Our Moments in Motionbr><br><br></div>
+    <div class="section-note">Because some memories need more than just a photobr><br><br><br><br><br><br></div>
+  
+    <div class="grid">
+      <div class="video-card">
+        <video controls>
+          <source src="video1.mp4" type="video/mp4">
+        </video>
+        <div class="thumb-cap">A special moment 💖</div>
+      </div>
+      
+      <div class="video-card">
+        <video controls>
+          <source src="video2.mp4" type="video/mp4">
+        </video>
+        <div class="thumb-cap">A special moment 💖</div>
+      </div>
+
+      <div class="video-card">
+        <video controls>
+          <source src="video3.mp4" type="video/mp4">
+        </video>
+        <div class="thumb-cap">I love this one! ✨</div>
+      </div>
+
+      <div class="video-card">
+        <video controls>
+          <source src="video4.mp4" type="video/mp4">
+        </video>
+        <div class="thumb-cap">I love this one! ✨</div>
+      </div>
+    </div>
+</section>
+<div class="love-note">
+    <p>Yeapavumea epdi santhosama erukanum da ammu🥹 nee yeatha pathiyum feel panatha na paathukuran ellathayum <br><br><br><br>
+    purinjikooda mu nee illana naa illada 🥺😖<br><br><br><br><br><br><br></p>
+  </div>
+
+<section id="memory line" class="section-memories">
+  <div class="section-title">Na Promise Pandran🥹</div>
+  <div class="section-note">Moments that made our story special</div>
+  <div class="love-note">
+    <p>Ennaku unna sathiyama romba pudikum da muu 🥺<br><br> yen nu therila epa type panamoothu kuda en kannu kalanguthu da 😖<br><br> na yeppavumea unnsku kastam kudukanum nu nenachathilada ammu 😣 ,<br><br> yen nu therila entha month starting la erunthea namaku eedaiyea problem mattum than poitu eruku eethealam paakumoothu romba bayama eruku muu 🥺😖 <br><br>eppavaraikumea na kadavul ta yentha kastam vanthaalum ennaku kuduthuru avala happy ya vechikonu than veanditu erukan 🥹 ana yen kadavul yen epdi pandraru nu therila unna romba kasta paduthitu erukaaru 😣<br><br> 
+  </div>
+  <div class="love-note">
+    <p>ellam ennum konjanaal than ammu nee hope mattum vituraatha 🥹 <br><br>nambikayooda wait panalam da muu ellam nallathavea nadakum muyarchi panna nadakaathathu nu onnum illa da mu😖 <br><br>aniku sonathuthan nama yeatha romba namburamo nenaikuramo athan nadakum yenna onnu athuku konja naal edukum ana conform nadakum da muu 🥺 <br><br>
+      entha problem start aanathula erunthu ennala yeathulayum concentrate panamudilada v2la yenga paathalum un neyabagamavea eruku clg ku poona bus la unnanenachitea erukan class ku poona yeppa evening aagum peasalam msg panalam yenna aachi unga v2la , phone eduthu yeatha open panaalum unna nenaikura maariyea varthu nenaikaama eruka mudilada nee easy na sollira ana ennala mudila da muuu😫😫<br><br><br><br>
+      (Ennaku therinja vara unga v2la unna romba kasta paduthuranga amma nee thirumba yeathathu panna na seathuruvan nu sollirukum, unnak na set aagamaatan ,conform family la romba problem varum sanda varum unna avan family la yaarum mathikamaatanga unnaku avan family la suthama support erukaathu nee avan kuda poona naanga conform seathuruvom yeana naanga vaalurathe unnakaagatha neeyea illathamoothu aprm naanga yeathuku vaalanum chinna vayasula erunthu kasta pattu valathathu eethukaagathana , unga appa sathiyama avana summa vidamaataaru randu pearayum saagaadichiruvaaru peariya case aagum eethulaam namaku veana randu kudumbathukum keata pearu ,nee kalyaanamea panikalanaalum paravala avana panika kudaathu eeethana varusam konja konja ma seathu vecha gavuravatha naasamaakitan aniku avalo solliyum enga eduthutu vanthu neruthirukinga nee thearntheadutha paatha randu kudumbathukum kastatha than kondu varum so veana vean athayum meeri avanatha kalyaanam panipana naanga seathurom aprm kalyaanam panikitu santhosama vaalunga nu sollirukum crt ha ammu 🥺)
+    </p>
+  </div>
+  <div class="love-note">
+    <p>Enga paaru ammu 🥺<br><br>
+    Kadaisiya soldran ammu ena nambu mudinja alavuku peariya problem varaama marriage panuvom 🥹🤧😣<br><br>
+  Eetha kealu ammu🥹🥹<br><br>
+  Na padichi nalla vealaiku poi oru veala vangitu unga v2la vanthu ponukeakuran 😖 ana conform veana nu tha solvanga nanga thirumba thirumba vanthu peasurom peasi convince panapaapom 
+  apavum mudiyaathunu sonna wait panalam da ammu 🥺 yen da pudicha tha adaiya konjam naal aagum ana athoda output romba nalla erukum da , wait panuvom wait panuvom wait panitea erupom aagum 5 years ,6 years, 7 years, athuku meala kuda aagum ana oru katathula yeppdiyaathu convince panni othukavaikuran da😖🥺🥺😖<br><br>
+  entha gap la yeenanamo nadakum unga vitula mapla paapanga marriage ku ready panuvanga torcher panuvanga mearatuvaanga balckmail panuvanga <br><br>
+  Ethula nadaka nee first strong ha erukanum da muuu😫😫 nee strong ha erunthu ennaku supprot ha erunthu en kuda nellu athu poothum muuu😫😫<br><br>
+  Enala mudila ammu purinjkada muu yeathunadanthalum seanthu erupom da 🥺 evelo close ha na yaarukudayum palagunathu illa da enala sathiyama maraka mudiyaathuda <br><br>
+  Nee illana naa sathiyama na uiroda eruka maatan da😖🥹🥺 nee yeppdi veana nenachiko na unna yaarukum vitu kuduka maatan nee ena v2poona na uiroda erukamaatan muu🥺 ena thappa eduthukaatha😖   </p>
+  </div>
+  
+</section>
+<script>
+/* 🎉 Generate Hearts */
+const confetti=document.getElementById("confetti");
+const colors=["#ff6ea9","#ff9ec8","#ff7fb8","#ff4f9a"];
+for(let i=0;i<40;i++){
+  const s=document.createElement("span");
+  s.textContent="❤";
+  s.style.left=Math.random()*100+"vw";
+  s.style.top=Math.random()*-40+"vh";
+  s.style.color=colors[Math.floor(Math.random()*colors.length)];
+  s.style.animationDuration=(6+Math.random()*6)+"s";
+  s.style.fontSize=(12+Math.random()*12)+"px";
+  confetti.appendChild(s);
+}
+
+/* 🌫 Hero Gift Background Logic Only */
+const heroGift = document.getElementById('heroGift');
+const bgLayer = document.getElementById('bgLayer');
+const bgImg = document.getElementById('memoryBgImg');
+const DEFAULT_BG = "default-bg.png";
+let hideTimeout;
+
+heroGift.addEventListener('mouseenter', () => {
+    clearTimeout(hideTimeout);
+    const photo = heroGift.querySelector('.popup-photo');
+    bgImg.src = photo.dataset.bg;
+    bgLayer.style.opacity = '1';
+    bgImg.style.transform = 'scale(1.08)';
+});
+
+heroGift.addEventListener('mouseleave', () => {
+    hideTimeout = setTimeout(() => {
+        bgLayer.style.opacity = '0';
+        bgImg.style.transform = 'scale(1)';
+    }, 600);
+});
+
+/* 🎵 Play music */
+function playMusic(){
+  const bgMusic = document.getElementById('bgMusic');
+  bgMusic.volume = 0.8;
+  bgMusic.play().catch(err => alert("Tap again to allow sound"));
+}
+
+</script>
+
+</body>
+</html>
